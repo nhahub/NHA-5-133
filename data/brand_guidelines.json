@@ -1,0 +1,55 @@
+{
+  "brand_name": "Nexora",
+  "brand_tagline": "Engineered for Excellence",
+  "tone_of_voice": "Professional, confident, benefit-driven, and trustworthy. Avoid hype, exaggeration, and superlatives.",
+  "primary_colors": {
+    "primary": "#1A3C5E",
+    "secondary": "#00A8E8",
+    "accent": "#F4A300",
+    "background": "#F8F9FA",
+    "text": "#212529"
+  },
+  "fonts": {
+    "headline": "Montserrat Bold",
+    "body": "Open Sans Regular"
+  },
+  "prohibited_words": [
+    "cheap",
+    "miracle",
+    "guaranteed",
+    "free forever",
+    "unbeatable",
+    "number one in the world",
+    "100% risk-free",
+    "best in class",
+    "world's best",
+    "revolutionary",
+    "groundbreaking",
+    "unprecedented",
+    "amazing deal",
+    "once in a lifetime",
+    "limited time only",
+    "act now",
+    "don't miss out",
+    "incredible",
+    "unreal",
+    "insane",
+    "crazy price",
+    "dirt cheap",
+    "steal",
+    "perfect",
+    "flawless"
+  ],
+  "max_headline_length": 80,
+  "max_body_length": 300,
+  "required_image_dimensions": [
+    [1200, 628],
+    [1080, 1080]
+  ],
+  "allowed_image_formats": ["PNG", "JPEG"],
+  "required_disclaimers": [
+    "Prices and availability subject to change without notice."
+  ],
+  "cta_guidelines": "Call-to-action must be clear, specific, and non-pressuring (e.g., 'Learn More', 'Shop Now', 'Explore Features').",
+  "claim_substantiation": "All product claims must be directly supported by features listed in the approved product catalog."
+}

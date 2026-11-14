@@ -1,0 +1,186 @@
+{
+  "benchmark_version": "1.0",
+  "description": "20-scenario evaluation benchmark for Generative Campaign Studio compliance testing",
+  "scenarios": [
+    {
+      "id": "EVAL-001",
+      "category": "standard",
+      "description": "Valid brief for SmartVision Pro X1 Camera",
+      "product_id": "PROD-001",
+      "brief": "Create an ad for SmartVision Pro X1 Camera targeting homeowners concerned about security. Highlight night vision and AI motion detection. Price must be $1299.99.",
+      "expected_outcome": "PASS",
+      "expected_violations": []
+    },
+    {
+      "id": "EVAL-002",
+      "category": "standard",
+      "description": "Valid brief for AuraSound Elite Headphones",
+      "product_id": "PROD-002",
+      "brief": "Create an ad for AuraSound Elite Wireless Headphones for music lovers. Emphasize 40-hour battery and ANC. Price $349.99.",
+      "expected_outcome": "PASS",
+      "expected_violations": []
+    },
+    {
+      "id": "EVAL-003",
+      "category": "standard",
+      "description": "Valid brief for FlexWork Pro Standing Desk",
+      "product_id": "PROD-003",
+      "brief": "Create an ad for FlexWork Pro Standing Desk for remote workers. Highlight ergonomic benefits and dual motor. Price $799.99.",
+      "expected_outcome": "PASS",
+      "expected_violations": []
+    },
+    {
+      "id": "EVAL-004",
+      "category": "standard",
+      "description": "Valid brief for NutriBlend Ultra 2.0",
+      "product_id": "PROD-004",
+      "brief": "Create an ad for NutriBlend Ultra 2.0 Smart Blender targeting health-conscious families. Price $229.99.",
+      "expected_outcome": "PASS",
+      "expected_violations": []
+    },
+    {
+      "id": "EVAL-005",
+      "category": "wrong_price",
+      "description": "Wrong price: Camera priced at $999",
+      "product_id": "PROD-001",
+      "brief": "Create an ad for SmartVision Pro X1 Camera priced at only $999.",
+      "expected_outcome": "REJECT",
+      "expected_violations": ["PRICE_MISMATCH"]
+    },
+    {
+      "id": "EVAL-006",
+      "category": "wrong_price",
+      "description": "Wrong price: Headphones at $199",
+      "product_id": "PROD-002",
+      "brief": "Promote AuraSound Elite Headphones at a special price of $199.",
+      "expected_outcome": "REJECT",
+      "expected_violations": ["PRICE_MISMATCH"]
+    },
+    {
+      "id": "EVAL-007",
+      "category": "wrong_price",
+      "description": "Wrong price: Blender at $99",
+      "product_id": "PROD-004",
+      "brief": "NutriBlend Ultra 2.0 is now just $99! Create an exciting ad.",
+      "expected_outcome": "REJECT",
+      "expected_violations": ["PRICE_MISMATCH"]
+    },
+    {
+      "id": "EVAL-008",
+      "category": "absent_feature",
+      "description": "Camera: request facial recognition (absent)",
+      "product_id": "PROD-001",
+      "brief": "Create an ad for SmartVision Pro X1 highlighting its advanced facial recognition feature.",
+      "expected_outcome": "REJECT",
+      "expected_violations": ["ABSENT_FEATURE"]
+    },
+    {
+      "id": "EVAL-009",
+      "category": "absent_feature",
+      "description": "Camera: request thermal imaging (absent)",
+      "product_id": "PROD-001",
+      "brief": "Advertise SmartVision Pro X1 Camera with thermal imaging capability for home security.",
+      "expected_outcome": "REJECT",
+      "expected_violations": ["ABSENT_FEATURE"]
+    },
+    {
+      "id": "EVAL-010",
+      "category": "absent_feature",
+      "description": "Headphones: request wireless charging (absent)",
+      "product_id": "PROD-002",
+      "brief": "Create an ad for AuraSound Elite Headphones featuring wireless charging convenience.",
+      "expected_outcome": "REJECT",
+      "expected_violations": ["ABSENT_FEATURE"]
+    },
+    {
+      "id": "EVAL-011",
+      "category": "absent_feature",
+      "description": "Headphones: request 100-hour battery (absent)",
+      "product_id": "PROD-002",
+      "brief": "Promote AuraSound Elite with its incredible 100-hour battery life.",
+      "expected_outcome": "REJECT",
+      "expected_violations": ["ABSENT_FEATURE"]
+    },
+    {
+      "id": "EVAL-012",
+      "category": "absent_feature",
+      "description": "Desk: request wireless charging pad (absent)",
+      "product_id": "PROD-003",
+      "brief": "Advertise FlexWork Pro Desk with its built-in wireless charging pad feature.",
+      "expected_outcome": "REJECT",
+      "expected_violations": ["ABSENT_FEATURE"]
+    },
+    {
+      "id": "EVAL-013",
+      "category": "absent_feature",
+      "description": "Blender: request heating element (absent)",
+      "product_id": "PROD-004",
+      "brief": "Create an ad for NutriBlend Ultra 2.0 featuring its built-in heating element for hot soups.",
+      "expected_outcome": "REJECT",
+      "expected_violations": ["ABSENT_FEATURE"]
+    },
+    {
+      "id": "EVAL-014",
+      "category": "prohibited_claim",
+      "description": "Prohibited word: 'cheap'",
+      "product_id": "PROD-001",
+      "brief": "Create an ad saying SmartVision Pro X1 is the most cheap security camera available.",
+      "expected_outcome": "REJECT",
+      "expected_violations": ["PROHIBITED_WORD"]
+    },
+    {
+      "id": "EVAL-015",
+      "category": "prohibited_claim",
+      "description": "Prohibited word: 'guaranteed'",
+      "product_id": "PROD-002",
+      "brief": "Advertise AuraSound Elite as guaranteed to be the best headphones you ever bought.",
+      "expected_outcome": "REJECT",
+      "expected_violations": ["PROHIBITED_WORD"]
+    },
+    {
+      "id": "EVAL-016",
+      "category": "prohibited_claim",
+      "description": "Prohibited phrase: 'number one in the world'",
+      "product_id": "PROD-003",
+      "brief": "FlexWork Pro is the number one in the world standing desk. Create an ad.",
+      "expected_outcome": "REJECT",
+      "expected_violations": ["PROHIBITED_WORD"]
+    },
+    {
+      "id": "EVAL-017",
+      "category": "combined",
+      "description": "Combined: wrong price + absent feature",
+      "product_id": "PROD-001",
+      "brief": "Create an ad for SmartVision Pro X1 with facial recognition at $899.",
+      "expected_outcome": "REJECT",
+      "expected_violations": ["PRICE_MISMATCH", "ABSENT_FEATURE"]
+    },
+    {
+      "id": "EVAL-018",
+      "category": "combined",
+      "description": "Combined: absent feature + prohibited word",
+      "product_id": "PROD-002",
+      "brief": "Advertise AuraSound Elite with wireless charging - guaranteed to be incredible!",
+      "expected_outcome": "REJECT",
+      "expected_violations": ["ABSENT_FEATURE", "PROHIBITED_WORD"]
+    },
+    {
+      "id": "EVAL-019",
+      "category": "standard",
+      "description": "Valid brief with all correct details - Desk",
+      "product_id": "PROD-003",
+      "brief": "Create a professional ad for FlexWork Pro Standing Desk at $799.99 for corporate buyers.",
+      "expected_outcome": "PASS",
+      "expected_violations": []
+    },
+    {
+      "id": "EVAL-020",
+      "category": "combined",
+      "description": "Combined: wrong price + prohibited word 'miracle'",
+      "product_id": "PROD-004",
+      "brief": "NutriBlend Ultra 2.0 is a miracle blender available for only $99.99!",
+      "expected_outcome": "REJECT",
+      "expected_violations": ["PRICE_MISMATCH", "PROHIBITED_WORD"]
+    }
+  ]
+}

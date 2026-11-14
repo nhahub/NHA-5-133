@@ -1,0 +1,293 @@
+{
+  "products": [
+    {
+      "product_id": "PROD-001",
+      "product_name": "SmartVision Pro X1 Camera",
+      "official_price": 1299.99,
+      "currency": "USD",
+      "category": "Smart Home & Security",
+      "approved_features": [
+        "4K Ultra HD video recording",
+        "Night vision up to 30 meters",
+        "AI-powered motion detection",
+        "Two-way audio communication",
+        "IP67 weatherproof rating",
+        "128GB onboard storage",
+        "Wi-Fi 6 connectivity",
+        "Smartphone app control",
+        "30-day cloud storage subscription included",
+        "3-year manufacturer warranty"
+      ],
+      "absent_features": [
+        "facial recognition",
+        "4K 120fps slow motion",
+        "thermal imaging",
+        "solar powered",
+        "5G connectivity",
+        "unlimited cloud storage",
+        "built-in siren",
+        "license plate recognition"
+      ]
+    },
+    {
+      "product_id": "PROD-002",
+      "product_name": "AuraSound Elite Wireless Headphones",
+      "official_price": 349.99,
+      "currency": "USD",
+      "category": "Audio & Entertainment",
+      "approved_features": [
+        "Active Noise Cancellation (ANC) with 3 modes",
+        "40-hour battery life",
+        "Hi-Res Audio certified (up to 96kHz/24-bit)",
+        "Bluetooth 5.3 with multipoint connection (2 devices)",
+        "Foldable premium aluminum frame",
+        "Touch controls on ear cups",
+        "Voice assistant compatible (Alexa, Google)",
+        "USB-C fast charging (10 min = 3 hours playback)",
+        "Carrying case included",
+        "2-year warranty"
+      ],
+      "absent_features": [
+        "built-in speaker",
+        "100-hour battery",
+        "lossless audio via Bluetooth",
+        "waterproof rating",
+        "heart rate monitor",
+        "translation feature",
+        "wireless charging",
+        "wirelessly charged",
+        "surround sound 7.1"
+      ]
+    },
+    {
+      "product_id": "PROD-003",
+      "product_name": "FlexWork Pro Standing Desk",
+      "official_price": 799.99,
+      "currency": "USD",
+      "category": "Office Furniture & Ergonomics",
+      "approved_features": [
+        "Electric height adjustment (60cm–125cm)",
+        "Dual motor lift system (quiet <45dB)",
+        "200kg weight capacity",
+        "4-memory preset positions",
+        "Anti-collision safety sensor",
+        "Built-in USB-A and USB-C charging ports",
+        "Bamboo desktop surface (160cm x 80cm)",
+        "Cable management tray",
+        "BIFMA certified",
+        "5-year structural warranty"
+      ],
+      "absent_features": [
+        "wireless charging pad",
+        "treadmill attachment",
+        "motorized monitor arm included",
+        "built-in speakers",
+        "adjustable keyboard tray included",
+        "RGB lighting",
+        "sit-stand reminder app",
+        "L-shaped configuration"
+      ]
+    },
+    {
+      "product_id": "PROD-004",
+      "product_name": "NutriBlend Ultra 2.0 Smart Blender",
+      "official_price": 229.99,
+      "currency": "USD",
+      "category": "Kitchen & Nutrition",
+      "approved_features": [
+        "2.5 HP professional-grade motor",
+        "Variable speed control (10 speeds)",
+        "Self-cleaning mode (30 seconds)",
+        "6 hardened stainless steel blades",
+        "64oz BPA-free Tritan container",
+        "Smart touchscreen display",
+        "12 pre-programmed blending cycles",
+        "Thermal overload protection",
+        "Dishwasher-safe parts",
+        "2-year motor warranty, 5-year blade warranty"
+      ],
+      "absent_features": [
+        "built-in food processor bowl",
+        "heating element for hot soups",
+        "WiFi or app connectivity",
+        "nut milk bag included",
+        "single-serve cup",
+        "ice cream maker function",
+        "grain grinding capability",
+        "built-in scale"
+      ]
+    },
+    {
+      "product_id": "PROD-005",
+      "product_name": "sport car",
+      "official_price": 1000000.0,
+      "currency": "USD",
+      "category": "Automotive & Vehicles",
+      "approved_features": [
+        "V8 Engine",
+        "Carbon Fiber Body",
+        "Leather Interior",
+        "Apple CarPlay"
+      ],
+      "absent_features": [
+        "Flying capabilities",
+        "Autonomous teleportation",
+        "Water resistance submarine mode",
+        "Infinite fuel"
+      ]
+    },
+    {
+      "product_id": "PROD-006",
+      "product_name": "sport car",
+      "official_price": 1000000.0,
+      "currency": "USD",
+      "category": "Automotive & Vehicles",
+      "approved_features": [
+        "V8 Engine",
+        "Carbon Fiber Body",
+        "Leather Interior",
+        "Apple CarPlay"
+      ],
+      "absent_features": [
+        "Flying capabilities",
+        "Autonomous teleportation",
+        "Water resistance submarine mode",
+        "Infinite fuel"
+      ]
+    },
+    {
+      "product_id": "PROD-007",
+      "product_name": "sport car",
+      "official_price": 1000000.0,
+      "currency": "USD",
+      "category": "Automotive & Vehicles",
+      "approved_features": [
+        "V8 Engine",
+        "Carbon Fiber Body",
+        "Leather Interior",
+        "Apple CarPlay"
+      ],
+      "absent_features": [
+        "Flying capabilities",
+        "Autonomous teleportation",
+        "Water resistance submarine mode",
+        "Infinite fuel"
+      ]
+    },
+    {
+      "product_id": "PROD-008",
+      "product_name": "sport car",
+      "official_price": 1000000.0,
+      "currency": "USD",
+      "category": "Automotive & Vehicles",
+      "approved_features": [
+        "V8 Engine",
+        "Carbon Fiber Body",
+        "Leather Interior",
+        "Apple CarPlay"
+      ],
+      "absent_features": [
+        "Flying capabilities",
+        "Autonomous teleportation",
+        "Water resistance submarine mode",
+        "Infinite fuel"
+      ]
+    },
+    {
+      "product_id": "PROD-009",
+      "product_name": "sport car",
+      "official_price": 1000000.0,
+      "currency": "USD",
+      "category": "Automotive & Vehicles",
+      "approved_features": [
+        "V8 Engine",
+        "Carbon Fiber Body",
+        "Leather Interior",
+        "Apple CarPlay"
+      ],
+      "absent_features": [
+        "Flying capabilities",
+        "Autonomous teleportation",
+        "Water resistance submarine mode",
+        "Infinite fuel"
+      ]
+    },
+    {
+      "product_id": "PROD-010",
+      "product_name": "sport car",
+      "official_price": 1000000.0,
+      "currency": "USD",
+      "category": "Automotive & Vehicles",
+      "approved_features": [
+        "V8 Engine",
+        "Carbon Fiber Body",
+        "Leather Interior",
+        "Apple CarPlay"
+      ],
+      "absent_features": [
+        "Flying capabilities",
+        "Autonomous teleportation",
+        "Water resistance submarine mode",
+        "Infinite fuel"
+      ]
+    },
+    {
+      "product_id": "PROD-011",
+      "product_name": "Pro Match Soccer Ball",
+      "official_price": 500.0,
+      "currency": "USD",
+      "category": "Sports & Athletics",
+      "approved_features": [
+        "FIFA Quality Pro certified",
+        "Thermal bonded panels",
+        "High air retention",
+        "Aerodynamic texture"
+      ],
+      "absent_features": [
+        "Built-in GPS tracking",
+        "Smart goal celebration sensor",
+        "Self-inflating pump",
+        "Waterproof submarine mode"
+      ]
+    },
+    {
+      "product_id": "PROD-012",
+      "product_name": "horse",
+      "official_price": 299.99,
+      "currency": "USD",
+      "category": "automative",
+      "approved_features": [
+        "walk"
+      ],
+      "absent_features": [
+        "run"
+      ]
+    },
+    {
+      "product_id": "PROD-013",
+      "product_name": "horse",
+      "official_price": 299.99,
+      "currency": "USD",
+      "category": "animal",
+      "approved_features": [
+        "walk"
+      ],
+      "absent_features": [
+        "run"
+      ]
+    },
+    {
+      "product_id": "PROD-014",
+      "product_name": "lion",
+      "official_price": 199.99,
+      "currency": "USD",
+      "category": "animal",
+      "approved_features": [
+        "walk"
+      ],
+      "absent_features": [
+        "run"
+      ]
+    }
+  ]
+}
