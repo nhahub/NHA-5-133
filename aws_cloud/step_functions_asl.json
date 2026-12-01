@@ -1,0 +1,112 @@
+{
+  "Comment": "Nexora Generative Campaign Studio Step Functions ASL Definition",
+  "StartAt": "IngestBrief",
+  "States": {
+    "IngestBrief": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:ACCOUNT_ID:function:nexora-ingest",
+      "Comment": "Step 1: Load Campaign Brief, Product Catalog, and Brand Guidelines.",
+      "Next": "GenerateContent",
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "WorkflowFailed"
+        }
+      ]
+    },
+    "GenerateContent": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:ACCOUNT_ID:function:nexora-generator",
+      "Comment": "Step 2: Generate 2 Copy Options (A & B) and 2 Promotional Images per option via Amazon Bedrock.",
+      "Next": "ValidateContent",
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "WorkflowFailed"
+        }
+      ]
+    },
+    "ValidateContent": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:ACCOUNT_ID:function:nexora-validator",
+      "Comment": "Step 3: Run deterministic validation engine on all generated options.",
+      "Next": "CheckCompliance",
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "WorkflowFailed"
+        }
+      ]
+    },
+    "CheckCompliance": {
+      "Type": "Choice",
+      "Comment": "Step 4: Route based on compliance status.",
+      "Choices": [
+        {
+          "Variable": "$.all_compliant",
+          "BooleanEquals": true,
+          "Next": "HumanApprovalGate"
+        },
+        {
+          "Variable": "$.revision_attempt",
+          "NumericLessThan": 2,
+          "Next": "AutoRevision"
+        }
+      ],
+      "Default": "HumanApprovalGate"
+    },
+    "AutoRevision": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:ACCOUNT_ID:function:nexora-revisor",
+      "Comment": "Step 4 (Loop): Auto-revise rejected copy. Max 2 attempts.",
+      "Next": "ValidateContent",
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "WorkflowFailed"
+        }
+      ]
+    },
+    "HumanApprovalGate": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sqs:sendMessage.waitForTaskToken",
+      "Comment": "Step 5: Pause for human reviewer to approve or reject via Streamlit UI. Writes decision to DynamoDB.",
+      "Parameters": {
+        "QueueUrl": "https://sqs.us-east-1.amazonaws.com/ACCOUNT_ID/nexora-approval-queue",
+        "MessageBody": {
+          "taskToken.$": "$$.Task.Token",
+          "sessionId.$": "$.session_id",
+          "options.$": "$.options"
+        }
+      },
+      "Next": "SaveToS3",
+      "TimeoutSeconds": 86400,
+      "Catch": [
+        {
+          "ErrorEquals": ["States.TaskTimedOut"],
+          "Next": "ApprovalTimeout"
+        }
+      ]
+    },
+    "SaveToS3": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:ACCOUNT_ID:function:nexora-archiver",
+      "Comment": "Archive approved campaign assets to S3 and write final audit record to DynamoDB.",
+      "Next": "WorkflowSucceeded"
+    },
+    "WorkflowSucceeded": {
+      "Type": "Succeed",
+      "Comment": "Campaign approved and archived successfully."
+    },
+    "ApprovalTimeout": {
+      "Type": "Fail",
+      "Error": "ApprovalTimeout",
+      "Cause": "Human reviewer did not respond within 24 hours."
+    },
+    "WorkflowFailed": {
+      "Type": "Fail",
+      "Error": "WorkflowError",
+      "Cause": "An unexpected error occurred in the workflow."
+    }
+  }
+}
