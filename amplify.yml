@@ -1,0 +1,33 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - echo "=== Starting Pre-Build Phase for Nexora Campaign Studio ==="
+        - python3 --version || python --version
+        - python3 -m venv venv || python -m venv venv
+        - . venv/bin/activate || venv\Scripts\activate
+        - pip install --upgrade pip
+        - pip install -r requirements.txt
+    build:
+      commands:
+        - echo "=== Running Quality & Compliance Test Suite ==="
+        - python3 -m pytest tests/ -v || python -m pytest tests/ -v
+        - echo "=== Build & Verification Succeeded ==="
+    postBuild:
+      commands:
+        - echo "=== Packaging Nexora Streamlit Web Application ==="
+        - echo "AWS Amplify Hosting deployment ready on port 8501."
+  artifacts:
+    baseDirectory: .
+    files:
+      - '**/*'
+    exclude:
+      - '.git/**/*'
+      - '.pytest_cache/**/*'
+      - '__pycache__/**/*'
+      - 'venv/**/*'
+  cache:
+    paths:
+      - ~/.cache/pip/**/*
+      - venv/**/*
