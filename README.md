@@ -50,16 +50,8 @@
 
 ## System Architecture
 
-```mermaid
-flowchart LR
-    A[Noon / External Ad or Brief] --> B[Streamlit SaaS UI]
-    B --> C[Hybrid Validator<br/>Python Rules + Gemini 3.5 Flash]
-    C -->|Fails Rules| D[Auto-Revision Loop<br/>v1 -> v2 Compliant]
-    D --> C
-    C -->|Verified| E[HF FLUX.1-schnell<br/>768px Studio Visuals]
-    C -->|Audit Record| F[(AWS DynamoDB<br/>nexora-audit-ledger)]
-    E -->|Approved Assets| G[(AWS S3<br/>nexora-campaign-studio)]
-```
+![Uploading Gemini_Generated_Image_x49xonx49xonx49x.jpg…]()
+
 
 > [!TIP]
 > **Two Execution Modes Built In:**
