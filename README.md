@@ -1,130 +1,108 @@
-# 🎯 Nexora | Generative Campaign Studio
+<div align="center">
 
-**Brand-Governed Generative AI Ad Creation, Deterministic Guardrails, Auto-Revision & AWS Cloud Deployment**  
-*Digital Egypt Pioneers Initiative (DEPI) — AWS Machine Learning Engineer Capstone (Project 03)*
+# Nexora AI — Live Ad Fact-Checker & Compliant Campaign Studio
 
-![AWS](https://img.shields.io/badge/AWS-EC2%20%7C%20S3%20%7C%20DynamoDB%20%7C%20Bedrock%20%7C%20Lambda%20%7C%20Step%20Functions-FF9900?style=for-the-badge&logo=amazonaws)
+### Stop fake discounts, AI hallucinations, and misleading product ads before they reach customers.
+
+*DEPI Capstone Project · Track: AWS Machine Learning*
+
+![DEPI](https://img.shields.io/badge/DEPI-AWS_Machine_Learning-1E3A8A?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-Live%20Web%20UI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-![Tests](https://img.shields.io/badge/Unit%20Tests-51%20Passing-10B981?style=for-the-badge)
-![Compliance](https://img.shields.io/badge/Compliance%20Accuracy-100%25-00C2FF?style=for-the-badge)
+![Streamlit](https://img.shields.io/badge/Streamlit-SaaS_UI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini_3.5_Flash-Live_AI-4285F4?style=for-the-badge&logo=google&logoColor=white)
+![HuggingFace](https://img.shields.io/badge/HF_FLUX.1--schnell-Studio_Visuals-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)
+![AWS](https://img.shields.io/badge/AWS-EC2_%7C_S3_%7C_DynamoDB-FF9900?style=for-the-badge&logo=amazonwebservices&logoColor=white)
+![Tests](https://img.shields.io/badge/Pytest-51%2F51_Passing-10B981?style=for-the-badge)
+![Accuracy](https://img.shields.io/badge/Benchmark-100%25_Accuracy-4F46E5?style=for-the-badge)
+
+</div>
+<img width="2752" height="1536" alt="Gemini_Generated_Image_z9rtljz9rtljz9rt" src="https://github.com/user-attachments/assets/6d513448-efbd-4224-9acf-1b4efce464d7" />
 
 ---
 
-## 📌 Problem Statement
-
-Deploying raw Large Language Models (LLMs) directly in commercial marketing campaigns introduces critical business risks:
-- **Price Hallucinations:** Inventing unauthorized discounts or outdated pricing (e.g., `$999` instead of `$1,299.99`).
-- **Absent Feature Fabrication:** Claiming unsupported technical specs (e.g., *thermal imaging* or *facial recognition*).
-- **Prohibited Marketing Claims:** Generating banned or non-compliant terms (`guaranteed 100%`, `miracle`, `cheapest`).
-- **Lack of Governance:** Zero version tracking, audit trails, or mandatory human sign-off.
-
-**Nexora** solves this by separating **probabilistic AI generation** from **deterministic brand-rule verification**, combining automated self-revision with a mandatory **Human-in-the-Loop (HITL)** approval gate.
+> [!IMPORTANT]
+> **Executive Summary (In Plain English):**
+> Online marketplaces (**Noon**, **Amazon**, social media) are flooded with fake "before-discount" prices, exaggerated battery/warranty promises, and AI-generated ads that invent fake product specs. **Nexora AI** acts as an automated truth gatekeeper: paste *any* live ad and official specs to verify every claim with evidence, get an **Ad Trust Score (0–100%)**, and rewrite a 100% truthful ad in one click — or generate compliant A/B campaigns with studio product visuals stored securely on **AWS**.
 
 ---
 
-## 🏗️ 6-Service AWS Cloud Architecture
+## Business Impact & Core Capabilities
 
-```text
-Users / Browser (HTTPS)
-        │
-        ▼
-[Amazon EC2 + IAM Role / AWS Amplify CI/CD (amplify.yml)]
-        │  Streamlit Multi-Tab Application (app.py)
-        ▼
-[AWS Step Functions (step_functions_asl.json)] ──► 5-Step Orchestration & Error Catching
-        │
-        ├──► [AWS Lambda (lambda_validator.py)] ──► Deterministic Price, Feature & Brand Guardrails (0.2ms)
-        ├──► [Amazon Bedrock] ────────────────────► Nova Lite (Ad Copy & Revision) + Nova Canvas / Titan (Visuals)
-        ├──► [Amazon S3] ─────────────────────────► s3://nexora-campaign-studio (Campaign Assets & Exports)
-        └──► [Amazon DynamoDB] ───────────────────► nexora-audit-ledger (Immutable Audit & Approval Ledger)
+| Capability | Business Problem Solved | How Nexora Delivers |
+| :--- | :--- | :--- |
+| **Live Ad Fact-Checker** | Catches fake discounts, inflated reference prices, and misleading claims on Noon, Amazon, or Meta ads. | Audits every claim against official specs, outputs a **Claim-by-Claim Verification Table** (`Verified` / `False` / `Misleading`), calculates an **Ad Trust Score**, and fixes the ad in 1 click (**Auto-Fix Ad**). |
+| **Compliant Campaign Studio** | Eliminates manual copywriting bottlenecks and prevents generative AI from hallucinating specs. | Generates A/B ad variations with **Gemini 3.5 Flash** and 768px studio product photos with **Hugging Face FLUX.1-schnell**, with a human-in-the-loop approval flow. |
+| **Hybrid Anti-Hallucination Engine** | Prevents the classic *"AI checking AI"* blind spot where two LLMs hallucinate together. | Combines **Deterministic Python Rules** (exact math, price, warranty, and absent-claim checks) with **Gemini 3.5 Flash Semantic Auditing** and an automatic self-correcting loop (`v1` rejected -> `v2` compliant). |
+| **AWS Cloud Audit Trail** | Gives legal and marketing teams tamper-evident proof of compliance for consumer protection audits. | Uploads approved campaign visuals to **AWS S3** and logs every fact-check and approval in **AWS DynamoDB** via **EC2 IAM Roles** (zero hardcoded AWS credentials). |
+
+---
+
+## Verified Performance Metrics
+
+| Metric | Result | Verification Method |
+| :--- | :--- | :--- |
+| **Compliance Detection Accuracy** | **100%** | 20 adversarial misleading-ad benchmark scenarios |
+| **Automated Test Suite** | **51 / 51 Passing** | Offline `pytest` unit & workflow validation suite |
+| **Product Coverage** | **14 Catalog + Unlimited Custom** | Works on built-in catalog items or *any* external Noon/Amazon product |
+| **Price & Spec Leakage** | **0 Errors** | Stress-tested across all 14 products with short & long inputs |
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart LR
+    A[Noon / External Ad or Brief] --> B[Streamlit SaaS UI]
+    B --> C[Hybrid Validator<br/>Python Rules + Gemini 3.5 Flash]
+    C -->|Fails Rules| D[Auto-Revision Loop<br/>v1 -> v2 Compliant]
+    D --> C
+    C -->|Verified| E[HF FLUX.1-schnell<br/>768px Studio Visuals]
+    C -->|Audit Record| F[(AWS DynamoDB<br/>nexora-audit-ledger)]
+    E -->|Approved Assets| G[(AWS S3<br/>nexora-campaign-studio)]
 ```
 
-| # | AWS Service | Role in Nexora | Cost Guardrail |
-| :-: | :--- | :--- | :--- |
-| 1 | **Amazon Bedrock** | Foundation models (`amazon.nova-lite-v1` & `amazon.nova-canvas-v1` / Titan) for ad copy, auto-revision & imagery | `~$0.001` text / `~$0.004` image |
-| 2 | **AWS Lambda** | Serverless deterministic validator (`aws_cloud/lambda_validator.py`) enforcing catalog & brand rules | `$0.00` (< 1M Free Tier) |
-| 3 | **AWS Step Functions** | ASL state machine (`aws_cloud/step_functions_asl.json`) orchestrating Ingest → Generate → Validate → Revise | Free Tier Included |
-| 4 | **Amazon DynamoDB** | Active NoSQL table (`nexora-audit-ledger`) logging session IDs, compliance status & human approvals | `$0.00` (< 25GB Free Tier) |
-| 5 | **Amazon S3** | Active storage bucket (`nexora-campaign-studio`) storing generated assets & CSV reports | `$0.00` (< 5GB Free Tier) |
-| 6 | **Amazon EC2 & Amplify** | Live Ubuntu EC2 server with zero-key IAM Role (`nexora-ec2-role`) + `amplify.yml` CI/CD (51 pytest checks) | `< $0.01/run` Cloud / `$0.00` Local |
+> [!TIP]
+> **Two Execution Modes Built In:**
+> - **Local Safe Mode (`$0.00`):** Runs completely locally with JSON audit storage for zero-cost development and offline testing.
+> - **Live AWS Cloud Mode:** Syncs generated visuals to **AWS S3** and audit records to **AWS DynamoDB** using the **EC2 IAM Role** automatically.
 
 ---
 
-## ✨ Key Application Modules (5 Interactive Tabs)
+## Application Walkthrough (6 Clean Tabs)
 
-1. **🎨 Campaign Studio & Live Demo:** Build briefs for catalog products to generate dual A/B ad variants (`Option A` & `Option B`), or trigger one-click attack scenarios (*Wrong Price*, *Absent Feature*, *Prohibited Word*, *Combined*) to watch Version 1 fail and auto-revise into Compliant Version 2.
-2. **🔍 Comparison & Approval Gate:** Review Option A vs. Option B side-by-side with expandable **Version History**, compliance badges, and mandatory human **APPROVE / REJECT** sign-off.
-3. **📦 Catalog & Brand Guidelines Editor:** Dynamically edit official prices, approved specs, absent-feature traps, prohibited words, or add new products live with zero code changes.
-4. **📊 Evaluation Benchmark & Audit Ledger:** Run the automated **20-Scenario Benchmark** (`100%` Compliance Accuracy, `100%` Violation Block Rate, `0.2 ms` avg latency) and export the Audit Ledger to CSV.
-5. **☁️ AWS Cloud Control Center:** View architecture, inspect live source code, review `amplify.yml` and Step Functions ASL JSON, and trigger 1-click **Provision / Teardown** FinOps automation.
-
----
-
-## 📊 Quantitative Results
-
-| Metric | Result | Notes |
-| :--- | :---: | :--- |
-| **Compliance Accuracy** | **100.0%** | Verified across all 20 benchmark scenarios |
-| **Violation Block Rate** | **100.0%** | Zero non-compliant ads bypass deterministic guardrails |
-| **Automated Unit Tests** | **51 / 51 Passed** | Executed via `pytest tests/` in CI/CD |
-| **Avg. Validation Latency** | **0.2 ms** | Deterministic rule engine (`src/validator.py`) |
-| **Estimated Cloud Cost** | **< $0.01 / run** | `$0.00` in Local Safe Mode + 1-click Teardown |
+1. **Live Ad Fact-Checker:** Paste any external listing (or click **Load Real Noon Ad Demo**), pick a catalog item or **Custom Product / Paste Official Specs**, run verification, and trigger **Auto-Fix Ad**.
+2. **Campaign Studio:** Generate A/B marketing copy + live studio product photos, inspect compliance status, and approve the winning variant.
+3. **Comparison & Approval:** Side-by-side review of generated variants with human-in-the-loop sign-off.
+4. **Catalog & Brand Rules:** Source-of-truth database with 14 verified products, official prices, and tracked absent claims.
+5. **Evaluation & Audit:** 20-scenario accuracy benchmark and full historical audit ledger.
+6. **AWS Control Center:** Live cloud sync diagnostics for S3 bucket `nexora-campaign-studio` and DynamoDB table `nexora-audit-ledger`.
 
 ---
 
-## 🚀 Quick Start & Cloud Deployment
+## Quick Start (Local Setup)
 
-### 1. Clone & Install
 ```bash
-git clone [https://github.com/nhahub/NHA-5-133.git](https://github.com/nhahub/NHA-5-133.git)
-cd NHA-5-133
-python3 -m venv venv
-source venv/bin/activate   # Windows: venv\Scripts\activate
+# 1. Install dependencies
 pip install -r requirements.txt
-```
 
-### 2. Provision AWS Resources (Automated IaC)
-*On Amazon EC2 attached to an IAM Instance Role (no hardcoded keys required):*
-```bash
-export AWS_DEFAULT_REGION=us-east-1
-python3 aws_cloud/setup_aws_resources.py
-```
+# 2. Add your API keys in a local .env file (never commit .env to GitHub)
+GEMINI_API_KEY=your_google_ai_studio_key
+HF_TOKEN=your_hugging_face_token
 
-### 3. Run Unit Tests & Launch App
-```bash
-pytest tests/ -v
-streamlit run app.py --server.port 8501 --server.address 0.0.0.0
-```
+# 3. Launch the web app
+streamlit run app.py
 
-### 4. FinOps Teardown (Post-Evaluation Cleanup)
-```bash
-python3 aws_cloud/cleanup_aws_resources.py
+# 4. Run the full test suite (51 tests)
+pytest tests/ -q
 ```
 
 ---
 
-## 📂 Repository Structure
+## Project Team
 
-```text
-NHA-5-133/
-├── app.py                        # Multi-tab Streamlit web application
-├── requirements.txt              # Python dependencies
-├── amplify.yml                   # AWS Amplify CI/CD & automated pytest spec
-├── src/                          # Core engine (validator, generator, bedrock_client, catalog)
-├── aws_cloud/                    # Cloud IaC scripts (setup, cleanup, lambda_validator, ASL JSON)
-├── data/                         # Dynamic product catalog & brand guidelines
-├── tests/                        # 51 automated pytest unit & compliance tests
-└── *.docx / *.pptx               # Milestone & final capstone documentation and slides
-```
-
----
-
-## 👥 Capstone Team — Project 03
-
-| Name | Role |
+| Member | Role & Track |
 | :--- | :--- |
-| **Hegazy Adel** | Team Lead & ML Cloud Architect |
-| **Ahmed Hamdy** | Lead ML & Prompt Engineer |
-| **Ahmed Abdelkader** | Serverless Backend Engineer |
-| **Ahmed Gehad** | Frontend UI/UX Engineer |
+| **Hegazy Adel** | DEPI — AWS Machine Learning Track |
+| **Ahmed Hamdy** | DEPI — AWS Machine Learning Track |
+| **Ahmed Abdelkader** | DEPI — AWS Machine Learning Track |
+| **Ahmed Gehad** | DEPI — AWS Machine Learning Track |
