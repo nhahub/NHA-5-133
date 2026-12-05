@@ -50,7 +50,7 @@
 
 ## System Architecture
 
-![Uploading Gemini_Generated_Image_x49xonx49xonx49x.jpg…]()
+![System Architecture](architecture.jpg)
 
 
 
