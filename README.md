@@ -53,6 +53,7 @@
 ![Uploading Gemini_Generated_Image_x49xonx49xonx49x.jpg…]()
 
 
+
 > [!TIP]
 > **Two Execution Modes Built In:**
 > - **Local Safe Mode (`$0.00`):** Runs completely locally with JSON audit storage for zero-cost development and offline testing.
